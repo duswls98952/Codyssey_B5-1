@@ -56,7 +56,8 @@
 | [`_entry_size`](../mini_redis/store.py#L144-L146) | 키와 값의 UTF-8 바이트 수를 더한다 |
 | [`_set_max_memory`](../mini_redis/commands.py#L78-L90) | 한도를 바꾸고, 키가 지워졌으면 경고를 붙인다 |
 
-캡처는 [05-lru-eviction.png](screenshots/05-lru-eviction.png)다.
+![한도를 넘어 오래된 키가 지워지는 결과](screenshots/05-lru-eviction.png)
+
 - `used_memory:22`는 `user:2`+`Bob`(9)과 `user:3`+`Charlie`(13)의 합이다.
 - 한도를 15로 낮추면 키 하나가 바로 지워져 `used_memory:10`, `evicted_keys:3`이 된다.
 - `DEL`이나 만료로 없어진 키는 `evicted_keys`에 세지 않는다.
@@ -157,7 +158,9 @@
 2. 옛 칸에서 키를 하나씩 꺼낸다.
 3. 새 칸 수로 칸 번호를 다시 계산해 넣는다.
 
-캡처는 [02-hash-map-resize.png](screenshots/02-hash-map-resize.png)다. 키 6개(0.75)에서는 8칸 그대로이고, 7개(0.875)가 되면 16칸으로 늘어난다. `ba`는 해시값이 3135로 같지만 칸 수가 바뀌어 7번에서 15번 칸으로 옮겨진다.
+![해시맵 충돌과 2배 확장 결과](screenshots/02-hash-map-resize.png)
+
+키 6개(0.75)에서는 8칸 그대로이고, 7개(0.875)가 되면 16칸으로 늘어난다. `ba`는 해시값이 3135로 같지만 칸 수가 바뀌어 7번에서 15번 칸으로 옮겨진다.
 
 ---
 
@@ -219,7 +222,9 @@
 | [`_evict`](../mini_redis/store.py#L132-L141) | 3, 4번 |
 | [`_entry_size`](../mini_redis/store.py#L144-L146) | 크기 계산 |
 
-캡처는 [05-lru-eviction.png](screenshots/05-lru-eviction.png)다. 사용량이 20에서 33이 되고, `user:1`(11)을 지워 22가 된다.
+![한도를 넘어 오래된 키가 지워지는 결과](screenshots/05-lru-eviction.png)
+
+사용량이 20에서 33이 되고, `user:1`(11)을 지워 22가 된다.
 
 ---
 
@@ -237,7 +242,9 @@
 | [`get`](../mini_redis/store.py#L64-L70) | 2, 3번 |
 | [`GET`](../mini_redis/commands.py#L22-L26) | 4번 |
 
-캡처는 [03-ttl.png](screenshots/03-ttl.png)다. 만료 전에는 `"4821"`, 만료 뒤에는 `(nil)`이 나온다.
+![EXPIRE와 TTL 실행 결과](screenshots/03-ttl.png)
+
+만료 전에는 `"4821"`, 만료 뒤에는 `(nil)`이 나온다.
 
 ---
 
